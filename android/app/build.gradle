@@ -1,0 +1,100 @@
+plugins {
+    id 'com.android.application'
+}
+
+def geckoVersion = '162.0.20261218144139'
+// 1.2.3 is number 10203: Android only compares numbers.
+def published = new File(rootDir, '../VERSION').text.trim() + (System.getenv('PORTOLAN_DEV') ?: '') // "-dev", from release.sh
+def numbers = published.split('-')[0].split('\\.')*.toInteger()
+// Given by release.sh. Without it, the debug key of this machine signs: good to try, but no update installs over it.
+def key = new File('/key/release.jks')
+
+android {
+    namespace = 'io.github.zinosaure.portolan'
+    // GeckoView 162 refuses anything older than 37.2.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+
+    defaultConfig {
+        applicationId = 'io.github.zinosaure.portolan'
+        minSdk = 30
+        targetSdk = 36
+        versionCode = numbers[0] * 10000 + numbers[1] * 100 + numbers[2]
+        versionName = published
+        buildConfigField 'String', 'RELEASES', '"https://api.github.com/repos/zinosaure/Portolan/releases/latest"'
+    }
+
+    // One APK per architecture: GeckoView weighs about 90 MB for each. x86_64 is for the emulator.
+    flavorDimensions = ['abi']
+    productFlavors {
+        arm64 {
+            dimension = 'abi'
+            ndk { abiFilters 'arm64-v8a' }
+        }
+        x64 {
+            dimension = 'abi'
+            ndk { abiFilters 'x86_64' }
+        }
+    }
+
+    buildFeatures { buildConfig = true }
+
+    signingConfigs {
+        if (key.exists()) {
+            release {
+                storeFile = key
+                storePassword = new File('/key/password').text.trim()
+                keyAlias = 'portolan'
+                keyPassword = storePassword
+            }
+        }
+    }
+    buildTypes {
+        // The site of the tests stands in for GitHub: an update signed by another key would not install over it anyway.
+        debug { buildConfigField 'String', 'RELEASES', '"http://10.0.2.2:8000/releases/latest"' }
+        release { signingConfig = key.exists() ? signingConfigs.release : signingConfigs.debug }
+    }
+
+    // The languages Android offers for this app, from the values-* folders. And "_locales", of the built-in
+    // extension, is left out of the APK by default like every folder that starts so.
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += ['en', 'fr'] // not the dozens the libraries come with
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+
+    // Compressed libraries: half the download, for a little more space once installed.
+    // wg and wg-quick (GPL) only serve rooted phones.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            excludes += ['**/libwg.so', '**/libwg-quick.so']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // The log and the threads of Android do nothing there, instead of failing: AppStreamTest goes through both.
+    testOptions { unitTests { returnDefaultValues = true } }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.19.1' // FileProvider
+    // The version GeckoView already brings.
+    implementation 'androidx.media3:media3-exoplayer:1.11.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.11.1'
+    implementation 'androidx.media3:media3-session:1.11.1'
+    implementation 'androidx.media3:media3-transformer:1.11.1'
+    implementation 'androidx.media3:media3-ui:1.11.1'
+    implementation 'com.github.mwiede:jsch:2.28.10' // SSH
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.wireguard.android:tunnel:1.0.20260102'
+    arm64Implementation "org.mozilla.geckoview:geckoview-arm64-v8a:$geckoVersion"
+    x64Implementation "org.mozilla.geckoview:geckoview-x86_64:$geckoVersion"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517' // Android's own is empty outside of a phone
+}

@@ -1,0 +1,6 @@
+<!-- Both ways: from the phone to the server, and back. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M75,44H33M44.5,32.5L33,44L44.5,55.5M33,64H75M63.5,52.5L75,64L63.5,75.5" />
+</vector>

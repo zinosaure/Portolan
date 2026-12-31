@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="look_bg" format="color" />
+    <attr name="look_surface" format="color" />
+    <attr name="look_raised" format="color" />
+    <attr name="look_text" format="color" />
+    <attr name="look_muted" format="color" />
+    <attr name="look_accent" format="color" />
+    <attr name="look_on_accent" format="color" />
+    <attr name="look_line" format="color" />
+    <attr name="look_tint" format="color" />
+    <attr name="look_warn" format="color" />
+    <attr name="look_radius" format="dimension" />
+    <attr name="look_title" format="reference" />
+    <attr name="look_body" format="reference" />
+</resources>

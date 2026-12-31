@@ -1,0 +1,90 @@
+# Added by launch.sh (COMPOSE_FILE in .env) when PORTOLAN_APPS names one: the applications of this computer that the app shows, each in a
+# container of its own. See docs/apps.md, also to add yours.
+services:
+    portolan:
+        environment:
+            - PORTOLAN_APPS=${PORTOLAN_APPS:-}
+            - PORTOLAN_APPS_KEY=${APPS_KEY:?launch.sh makes one}
+        networks:
+            - default
+            - appimage
+            - vscode
+            - windows
+
+    # What they have in common. It is never started.
+    app:
+        image: portolan-apps-base
+        build: ./apps/base
+        pull_policy: never # made here, from ./apps, by launch.sh
+        profiles: [none]
+        restart: unless-stopped
+        # Always the same: programs write it in what says that a file is in use, and know by it that they have left it there themselves.
+        hostname: portolan
+        user: "${PUID:-1000}:${PGID:-1000}"
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges
+        mem_limit: ${APPS_MEMORY:-4g}
+        pids_limit: 2048
+        shm_size: 512m
+        # The graphics card, when there is one, films the application without tiring the processor.
+        device_cgroup_rules:
+            - "c 226:* rwm"
+        group_add:
+            - "${RENDER_GID:-${PGID:-1000}}"
+        environment:
+            - TZ=${TZ:-UTC}
+            - LANG=${APPS_LANG:-en_US.UTF-8}
+            - HOME=/data/home
+            - PORTOLAN_APPS_KEY=${APPS_KEY}
+            # Closed when nobody has looked at it for that long, in minutes. 0: never.
+            - APP_IDLE=${APPS_IDLE:-120}
+        volumes:
+            - /dev/dri:/dev/dri
+
+    vscode:
+        extends: { service: app }
+        image: portolan-app-vscode
+        build:
+            context: ./apps/vscode
+            additional_contexts: { portolan-apps-base: "service:app" }
+        container_name: portolan-vscode
+        profiles: [vscode]
+        # Each has a network of its own with Portolan: they cannot reach each other.
+        networks: [vscode]
+        volumes:
+            - ${PORTOLAN_DATA:-./.data}/apps/vscode:/data
+            # What you work on, one line each, here or in docker-compose.override.yaml:
+            # - /home/me/projects:/files/projects
+
+    # The programs that come as an AppImage. The app adds them, in the folder "program".
+    appimage:
+        extends: { service: app }
+        image: portolan-app-appimage
+        build:
+            context: ./apps/appimage
+            additional_contexts: { portolan-apps-base: "service:app" }
+        container_name: portolan-appimage
+        profiles: [appimage]
+        networks: [appimage]
+        volumes:
+            - ${PORTOLAN_DATA:-./.data}/apps/appimage:/data
+
+    # Those made for Windows. The app adds them too. A Proton in the folder "proton" takes over from Wine.
+    windows:
+        extends: { service: app }
+        image: portolan-app-windows
+        build:
+            context: ./apps/windows
+            additional_contexts: { portolan-apps-base: "service:app" }
+        container_name: portolan-windows
+        profiles: [windows]
+        networks: [windows]
+        volumes:
+            - ${PORTOLAN_DATA:-./.data}/apps/windows:/data
+
+networks:
+    appimage:
+    vscode:
+    windows:

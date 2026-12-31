@@ -1,0 +1,113 @@
+# Builds and tests the app. Nothing is installed on the machine, and none of this runs in production.
+#   docker compose run --rm build   the APKs, in app/build/outputs/apk/: arm64 release for phones, x64 debug for the test
+#   docker compose run --rm test    the whole app, touched in an Android emulator (needs /dev/kvm)
+name: portolan-android
+
+services:
+    build:
+        build: .
+        image: portolan-android
+        volumes: &volumes
+            - .:/workspace
+            - ../VERSION:/VERSION:ro
+            - sdk:/sdk
+            - gradle:/gradle
+            - android:/root/.android # the debug key and the emulator
+            - ${PORTOLAN_KEY:-./key}:/key:ro # the release key, see release.sh
+        command: >
+            bash -c "sdk.sh 'platforms;android-37.2' 'platform-tools' &&
+            gradle --no-daemon testX64DebugUnitTest assembleArm64Release assembleX64Debug; r=$$?;
+            chown -R ${PUID:-1000}:${PGID:-1000} /workspace; exit $$r"
+
+    # The server, in a build that accepts the test site's private address.
+    test-server:
+        image: golang:1.26
+        volumes:
+            - ../server:/src:ro
+            - ./test/out:/out
+            - gradle:/cache
+        working_dir: /src
+        environment:
+            - CGO_ENABLED=0
+            - GOCACHE=/cache/go
+        command: go build -tags testsites -o /out/portolan .
+
+    # Applications to look at, see test/apps.py: one writes down the words it is given, another all that is done to it, and the last holds
+    # those that the phone adds.
+    test-app-base:
+        build: ../apps/base
+        image: portolan-apps-base
+        entrypoint: ["true"]
+
+    test-app-words: &app
+        build:
+            additional_contexts: { portolan-apps-base: "service:test-app-base", appimage: ../apps/appimage }
+            dockerfile_inline: |
+                FROM portolan-apps-base
+                RUN apt-get update && apt-get install -y --no-install-recommends x11-utils xterm && rm -rf /var/lib/apt/lists/*
+                COPY --from=appimage begin.sh /usr/local/bin/portolan-appimage
+        image: portolan-test-app
+        init: false
+        shm_size: 256m
+        user: 1000:1000
+        cap_drop: [ALL]
+        security_opt: ["no-new-privileges:true"]
+        environment: &words
+            HOME: /tmp
+            PORTOLAN_APPS_KEY: only-for-the-tests
+            APP_NAME: Words
+            APP_KIND: text
+            APP_COMMAND: xterm -fa Monospace -fs 14 -e sh -c 'cat >/out/app-words.txt'
+        networks:
+            emulator: { ipv4_address: 10.0.2.11 }
+        volumes:
+            - ./test/out:/out
+
+    test-app-hands:
+        <<: *app
+        environment:
+            <<: *words
+            APP_NAME: Hands
+            APP_COMMAND: xev -geometry 2000x2000 >/out/app-hands.txt
+        networks:
+            emulator: { ipv4_address: 10.0.2.12 }
+
+    test-app-shelf:
+        <<: *app
+        environment:
+            <<: *words
+            APP_HOLDS: appimage
+            APP_FOLDER: /data/program
+            APP_COMMAND: portolan-appimage
+        networks:
+            emulator: { ipv4_address: 10.0.2.13 }
+        volumes:
+            - ./test/out/shelf:/data
+
+    test:
+        image: portolan-android
+        depends_on:
+            test-server: { condition: service_completed_successfully }
+            test-app-words: { condition: service_started }
+            test-app-hands: { condition: service_started }
+            test-app-shelf: { condition: service_started }
+        # The emulator calls its host 10.0.2.2. With the same address here, the site has one name for
+        # the browser and for the server.
+        networks:
+            emulator: { ipv4_address: 10.0.2.2 }
+        devices:
+            - /dev/kvm
+        cap_add:
+            - NET_ADMIN # for a WireGuard of its own, see test/exits.py
+        shm_size: 2gb # the trash of the tests is there, on another disk than the rest
+        volumes: *volumes
+        command: bash test/run.sh
+
+networks:
+    emulator:
+        ipam: { config: [ { subnet: 10.0.2.0/24, gateway: 10.0.2.1 } ] }
+
+volumes:
+    sdk:
+    gradle:
+    android:

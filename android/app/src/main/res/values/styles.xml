@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/light</item>
+        <item name="android:windowLightNavigationBar">@bool/light</item>
+    </style>
+
+    <!-- The three looks to choose from, each light and dark (palette.xml). -->
+    <style name="LookControl" parent="Base">
+        <item name="android:fontFamily">@font/plex</item>
+        <item name="android:colorAccent">@color/a_accent</item>
+        <item name="android:colorPrimary">@color/a_accent</item>
+        <item name="android:textColorPrimary">@color/a_text</item>
+        <item name="android:textColorSecondary">@color/a_muted</item>
+        <item name="android:textColorHint">@color/a_muted</item>
+        <item name="android:colorBackground">@color/a_bg</item>
+        <item name="android:windowBackground">@color/a_bg</item>
+        <item name="android:colorBackgroundFloating">@color/a_surface</item>
+        <item name="android:navigationBarColor">@color/a_bg</item>
+        <item name="android:statusBarColor">@color/a_bg</item>
+        <item name="android:dialogCornerRadius">10dp</item>
+        <item name="look_radius">10dp</item>
+        <item name="look_title">@font/plex</item>
+        <item name="look_body">@font/plex</item>
+        <item name="look_bg">@color/a_bg</item>
+        <item name="look_surface">@color/a_surface</item>
+        <item name="look_raised">@color/a_raised</item>
+        <item name="look_text">@color/a_text</item>
+        <item name="look_muted">@color/a_muted</item>
+        <item name="look_accent">@color/a_accent</item>
+        <item name="look_on_accent">@color/a_on_accent</item>
+        <item name="look_line">@color/a_line</item>
+        <item name="look_tint">@color/a_tint</item>
+        <item name="look_warn">@color/a_warn</item>
+    </style>
+
+    <style name="LookTiles" parent="Base">
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="android:colorAccent">@color/b_accent</item>
+        <item name="android:colorPrimary">@color/b_accent</item>
+        <item name="android:textColorPrimary">@color/b_text</item>
+        <item name="android:textColorSecondary">@color/b_muted</item>
+        <item name="android:textColorHint">@color/b_muted</item>
+        <item name="android:colorBackground">@color/b_bg</item>
+        <item name="android:windowBackground">@color/b_bg</item>
+        <item name="android:colorBackgroundFloating">@color/b_surface</item>
+        <item name="android:navigationBarColor">@color/b_bg</item>
+        <item name="android:statusBarColor">@color/b_bg</item>
+        <item name="android:dialogCornerRadius">20dp</item>
+        <item name="look_radius">20dp</item>
+        <item name="look_title">@font/figtree</item>
+        <item name="look_body">@font/figtree</item>
+        <item name="look_bg">@color/b_bg</item>
+        <item name="look_surface">@color/b_surface</item>
+        <item name="look_raised">@color/b_raised</item>
+        <item name="look_text">@color/b_text</item>
+        <item name="look_muted">@color/b_muted</item>
+        <item name="look_accent">@color/b_accent</item>
+        <item name="look_on_accent">@color/b_on_accent</item>
+        <item name="look_line">@color/b_line</item>
+        <item name="look_tint">@color/b_tint</item>
+        <item name="look_warn">@color/b_warn</item>
+    </style>
+
+    <style name="LookResume" parent="Base">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:colorAccent">@color/c_accent</item>
+        <item name="android:colorPrimary">@color/c_accent</item>
+        <item name="android:textColorPrimary">@color/c_text</item>
+        <item name="android:textColorSecondary">@color/c_muted</item>
+        <item name="android:textColorHint">@color/c_muted</item>
+        <item name="android:colorBackground">@color/c_bg</item>
+        <item name="android:windowBackground">@color/c_bg</item>
+        <item name="android:colorBackgroundFloating">@color/c_surface</item>
+        <item name="android:navigationBarColor">@color/c_bg</item>
+        <item name="android:statusBarColor">@color/c_bg</item>
+        <item name="android:dialogCornerRadius">18dp</item>
+        <item name="look_radius">18dp</item>
+        <item name="look_title">@font/sora</item>
+        <item name="look_body">@font/manrope</item>
+        <item name="look_bg">@color/c_bg</item>
+        <item name="look_surface">@color/c_surface</item>
+        <item name="look_raised">@color/c_raised</item>
+        <item name="look_text">@color/c_text</item>
+        <item name="look_muted">@color/c_muted</item>
+        <item name="look_accent">@color/c_accent</item>
+        <item name="look_on_accent">@color/c_on_accent</item>
+        <item name="look_line">@color/c_line</item>
+        <item name="look_tint">@color/c_tint</item>
+        <item name="look_warn">@color/c_warn</item>
+    </style>
+
+    <!-- Before the chosen look is applied. -->
+    <style name="App" parent="LookResume" />
+
+    <!-- Only its dialogs show. -->
+    <style name="See" parent="LookResume">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>

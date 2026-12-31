@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in Portolan does not work as it should.
+labels: [ "bug" ]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thank you for taking the time. Your problem may already be in [TROUBLESHOOTS.md](https://github.com/zinosaure/Portolan/blob/main/TROUBLESHOOTS.md).
+
+              **Never paste a password, a pairing link or the content of `.data/`.** English or French, as you prefer.
+    - type: input
+      id: version
+      attributes:
+          label: Version
+          description: At the bottom of the app's settings, and of the pairing page.
+          placeholder: "app 0.1.0, server 0.1.0"
+      validations:
+          required: true
+    - type: input
+      id: phone
+      attributes:
+          label: Phone
+          placeholder: "Galaxy S25, Android 16"
+    - type: input
+      id: server
+      attributes:
+          label: Server
+          placeholder: "Ubuntu 26.04, Docker 29"
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened
+          description: What you did, what you saw, what you expected. Error messages word for word.
+      validations:
+          required: true
+    - type: textarea
+      id: logs
+      attributes:
+          label: Logs
+          description: "The end of `docker logs portolan`, without private addresses."
+          render: shell

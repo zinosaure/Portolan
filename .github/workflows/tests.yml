@@ -1,0 +1,26 @@
+# The server at each push. The app takes far longer to build: for pull requests, or by hand.
+name: Tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    server:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - run: docker build --target test server
+
+    app:
+        if: github.event_name != 'push'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - run: docker compose run --rm build
+              working-directory: android

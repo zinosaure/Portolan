@@ -1,0 +1,5 @@
+# Yours, written by launch.sh
+/.env
+/docker-compose.override.yaml
+/gluetun.env
+/.data/

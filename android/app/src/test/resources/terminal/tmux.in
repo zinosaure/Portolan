@@ -1,0 +1,229 @@
+[?1049h[22;0;0t[?1h=[H[2J[?12l[?25h[?1000l[?1002l[?1003l[?1006l[?1005l[?2004h(B[m[?12l[?25h[?1006l[?1000l[?1002l[?1003l[1;1H[1;30r[c[>c[>q]10;?\]11;?\[1;1H[?25l[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[30m[42m
+[0] 0:vim*                                                            "9a7d7c5222a5" 13:42 30-Dec-26(B[m[?12l[?25h[1;1H(B[m[?12l[?25h[?1006l[?1000l[?1002l[?1003l[1;1H[1;30r[1;1H[?25l[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[30m[42m
+[0] 0:vim*                                                            "9a7d7c5222a5" 13:42 30-Dec-26(B[m[?12l[?25h[1;1H[?25l[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[?12l[?25h[H[1;29r[1;1H[2;29r[28S[1;1H[K[29dE325: ATTENTION[1;30r[29;16H[?25l[1;29r[1;1H[20S[9BFound a swap file by the name "/etc/.services.swp"[K[11;10H[1K[Cowned by: root   dated: Wed Dec 30 13:42:12 2026[K[12;9H[1K[Cfile name: /etc/services[K[13;10H[1K[Cmodified: YES[K[14;9H[1K[Cuser name: root   host name: 9a7d7c5222a5[K[15;8H[1K[Cprocess ID: 9 (STILL RUNNING)[K
+While opening file "/etc/services"[K[17;13H[1K[Cdated: Sat Mar 15 22:55:22 2025[K
+[K
+(1) Another program may be editing the same file.  If this is the case,[K
+    be careful not to end up with two different instances of the same[K
+    file when making changes.  Quit, or continue with caution.[K
+(2) An edit session for this file crashed.[K
+    If this is the case, use ":recover" or "vim -r /etc/services"[K
+    to recover the changes (see ":help recovery").[K
+    If you did this already, delete the swap file "/etc/.services.swp"[K
+    to avoid this message.[K
+[K
+Swap file "/etc/.services.swp" already exists![K
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit, (A)bort:[K[1;30r[29;61H[?12l[?25h[?25l[1;51H│[2;51H│[3;51H│[4;51H│[5;51H│[6;51H│[7;51H│[8;51H│[9;51H│[10;51H│[11;51H│[12;51H│[13;51H│[14;51H│[15;51H│[16;51H[32m│[17;51H│[18;51H│[19;51H│[20;51H│[21;51H│[22;51H│[23;51H│[24;51H│[25;51H│[26;51H│[27;51H│[28;51H│[29;51H│(B[m[1;50H[1K
+[1K
+[1K
+[1K
+[1K
+[1K
+[1K
+[1K
+[1KE325: ATTENTION
+Found a swap file by the name "/etc/.services.swp"[11;10H[1K[Cowned by: root   dated: Wed Dec 30 13:42[12;9H[1K[Cfile name: /etc/services[17X[13;50H[1K[10G[1K[Cmodified: YES[14;9H[1K[Cuser name: root   host name: 9a7d7c5222a5[15;8H[1K[Cprocess ID: 9 (STILL RUNNING)[13X
+While opening file "/etc/services"[16X[17;13H[1K[Cdated: Sat Mar 15 22:55:22 2025[6X[18;50H[1K
+(1) Another program may be editing the same file. 
+    be careful not to end up with two different in
+    file when making changes.  Quit, or continue w
+(2) An edit session for this file crashed.[8X
+    If this is the case, use ":recover" or "vim -r
+    to recover the changes (see ":help recovery").
+    If you did this already, delete the swap file 
+    to avoid this message.[24X[27;50H[1K
+Swap file "/etc/.services.swp" already exists![4X
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit[1;52H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[30m[42m
+[0] 0:vim*                                                            "9a7d7c5222a5" 13:42 30-Dec-26(B[m[?12l[?25h[1;52H[?25l│[2;51H│[3;51H│[4;51H│[5;51H│[6;51H│[7;51H│[8;51H│[9;51H│[10;51H│[11;51H│[12;51H│[13;51H│[14;51H│[15;51H│[16;51H[32m│[17;51H│[18;51H│[19;51H│[20;51H│[21;51H│[22;51H│[23;51H│[24;51H│[25;51H│[26;51H│[27;51H│[28;51H│[29;51H│(B[m[30m[42m
+[0] 0:bash*                                                           "9a7d7c5222a5" 13:42 30-Dec-26(B[m[?12l[?25h[1;52H[?25l[1K
+[1K
+[1K
+[1K
+[1K
+[1KE325: ATTENTION
+Found a swap file by the name "/etc/.services.swp"[8;10H[1K[Cowned by: root   dated: Wed Dec 30 13:42[9;9H[1K[Cfile name: /etc/services[17X[10;50H[1K[10G[1K[Cmodified: YES[11;9H[1K[Cuser name: root   host name: 9a7d7c5222a5[12;8H[1K[Cprocess ID: 9 (STILL RUNNING)[13X
+While opening file "/etc/services"[16X[14;13H[1K[Cdated: Sat Mar 15 22:55:22 2025[6X[15;50H[1K
+(1) Another program may be editing the same file. 
+    be careful not to end up with two different in
+    file when making changes.  Quit, or continue w
+(2) An edit session for this file crashed.[8X
+    If this is the case, use ":recover" or "vim -r
+    to recover the changes (see ":help recovery").
+    If you did this already, delete the swap file 
+    to avoid this message.[24X[24;50H[1K
+Swap file "/etc/.services.swp" already exists![4X
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit
+Swap file "/etc/.services.swp" already exists![4X
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit[29;50H[1K, (A)bort:[?12l[?25h[1;52Hroot@9a7d7c5222a5:/# ls -la /etc[2;52Htotal 536[3;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:42 .[4;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:42 ..[5;52H-rw-r--r-- 1 root root    3981 May  6  2025 addus[6;52Her.conf[7;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:39 alter[8;52Hnatives[9;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:39 appar[10;52Hmor.d[11;52Hdrwxr-xr-x 8 root root    4096 Dec 18 00:00 apt[12;52H-rw-r--r-- 1 root root    1997 Jul 12 16:58 bash.[13;52Hbashrc[14;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 bash_[15;52Hcompletion.d[16;52H[?25l[1d-rw-r--r-- 1 root root    1997 Jul 12 16:58 bash.[2;52Hbashrc[K[3;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 bash_[4;52Hcompletion.d[K[5;52H-rw-r--r-- 1 root root     367 Oct 10 17:56 bindr[6;52Hesvport.blacklist[K[7;52Hdrwxr-xr-x 2 root root    4096 Apr 13  2026 binfm[8;52Ht.d[K[9;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:39 ca-ce[10;52Hrtificates[K[11;52H-rw-r--r-- 1 root root    6349 Dec 30 13:39 ca-ce[12;52Hrtificates.conf[K[13;52Hdrwx------ 2 root root    4096 Apr 13  2026 creds[14;52Htore[K[15;52Hdrwx------ 2 root root    4096 Apr 13  2026 creds[16;52Htore.encrypted[K[17;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:39 cron.[18;52Hdaily[K[19;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 cron.[20;52Hweekly[K[21;52H-rw-r--r-- 1 root root    2967 Mar 10  2025 debco[22;52Hnf.conf[K[23;52H-rw-r--r-- 1 root root       5 Nov  8 20:20 debia[24;52Hn_version[K[25;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:39 defau[26;52Hlt[K[27;52H-rw-r--r-- 1 root root    1706 May  6  2025 delus[28;52Her.conf[K[29;52H[K[?12l[?25h[?25l[1ddrwxr-xr-x 2 root root    4096 Dec 18 00:00 ld.so[2;52H.conf.d[K[3;52H-rw-r--r-- 1 root root     191 Aug 29 08:54 libau[4;52Hdit.conf[K[5;52H-rw-r--r-- 1 root root    2996 Dec  6 11:27 local[6;52He.alias[K[7;52H-rw-r--r-- 1 root root      35 Dec 30 13:39 local[8;52He.conf[K[9;52H-rw-r--r-- 1 root root    9560 Dec 30 13:39 local[10;52He.gen[K[11;52Hlrwxrwxrwx 1 root root      27 Dec 18 00:00 local[12;52Htime -> /usr/share/zoneinfo/Etc/UTC[K[13;52H-rw-r--r-- 1 root root    5939 Apr 19  2025 login[14;52H.defs[K[15;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:39 logro[16;52Htate.d[K[17;52H-r--r--r-- 1 root root      33 Dec 30 13:39 machi[18;52Hne-id[K[19;52H-rw-r--r-- 1 root root    5230 May  2  2025 manpa[20;52Hth.config[K[21;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 mc[K[22;52H-rw-r--r-- 1 root root   78282 Mar  8  2025 mime.[23;52Htypes[K[24;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:38 modul[25;52Hes-load.d[K[26;52H-rw-r--r-- 1 root root     286 Nov  8 20:20 motd[K[27;52Hlrwxrwxrwx 1 root root      12 Dec 30 13:42 mtab [28;52H-> /proc/mounts[K[29;52H[K[?12l[?25h[?25l[1ds[K[2;52Hdrwxr-xr-x 2 root root    4096 Dec 18 00:00 skel[K[3;52Hdrwxr-xr-x 4 root root    4096 Dec 30 13:39 ssh[K[4;52Hdrwxr-xr-x 4 root root    4096 Dec 30 13:39 ssl[K[5;52H-rw-r--r-- 1 root root       0 Dec 18 00:00 subgi[6;52Hd[K[7;52H-rw-r--r-- 1 root root       0 Dec 18 00:00 subui[8;52Hd[K[9;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:38 sv[K[10;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 sysct[11;52Hl.d[K[12;52Hdrwxr-xr-x 1 root root    4096 Dec 30 13:39 syste[13;52Hmd[K[14;52Hdrwxr-xr-x 2 root root    4096 Dec 18 00:00 termi[15;52Hnfo[K[16;52Hdrwxr-xr-x 2 root root    4096 Apr 13  2026 tmpfi[17;52Hles.d[K[18;52H-rw-r--r-- 1 root root    1259 May 19  2025 ucf.c[19;52Honf[K[20;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:38 ufw[K[21;52Hdrwxr-xr-x 2 root root    4096 Dec 18 00:00 updat[22;52He-motd.d[K[23;52Hlrwxrwxrwx 1 root root      16 Dec 30 13:39 vcons[24;52Hole.conf -> default/keyboard[K[25;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 vim[K[26;52H-rw-r--r-- 1 root root     681 Feb 21  2025 xattr[27;52H.conf[K[28;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:38 xdg[K[29;52H[K[?12l[?25hroot@9a7d7c5222a5:/# [?25l[1;51H│[2;51H│[3;51H│[4;51H│[5;51H│[6;51H│[7;51H│[8;51H│[9;51H│[10;51H│[11;51H│[12;51H│[13;51H│[14;51H│[15;51H[32m├─────────────────────────────────────────────────[16;51H│[17;51H│[18;51H│[19;51H│[20;51H│[21;51H│[22;51H│[23;51H│[24;51H│[25;51H│[26;51H│[27;51H│[28;51H│[29;51H│(B[m[1;50H[1K
+[1K
+[1K
+[1K
+[1K
+[1KE325: ATTENTION
+Found a swap file by the name "/etc/.services.swp"[8;10H[1K[Cowned by: root   dated: Wed Dec 30 13:42[9;9H[1K[Cfile name: /etc/services[17X[10;50H[1K[10G[1K[Cmodified: YES[11;9H[1K[Cuser name: root   host name: 9a7d7c5222a5[12;8H[1K[Cprocess ID: 9 (STILL RUNNING)[13X
+While opening file "/etc/services"[16X[14;13H[1K[Cdated: Sat Mar 15 22:55:22 2025[6X[15;50H[1K
+(1) Another program may be editing the same file. 
+    be careful not to end up with two different in
+    file when making changes.  Quit, or continue w
+(2) An edit session for this file crashed.[8X
+    If this is the case, use ":recover" or "vim -r
+    to recover the changes (see ":help recovery").
+    If you did this already, delete the swap file 
+    to avoid this message.[24X[24;50H[1K
+Swap file "/etc/.services.swp" already exists![4X
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit
+Swap file "/etc/.services.swp" already exists![4X
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit[29;50H[1K, (A)bort:[1;52Hdrwxr-xr-x 2 root root    4096 Apr 13  2026 tmpfi[2;52Hles.d[K[3;52H-rw-r--r-- 1 root root    1259 May 19  2025 ucf.c[4;52Honf[K[5;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:38 ufw[K[6;52Hdrwxr-xr-x 2 root root    4096 Dec 18 00:00 updat[7;52He-motd.d[K[8;52Hlrwxrwxrwx 1 root root      16 Dec 30 13:39 vcons[9;52Hole.conf -> default/keyboard[K[10;52Hdrwxr-xr-x 2 root root    4096 Dec 30 13:39 vim[K[11;52H-rw-r--r-- 1 root root     681 Feb 21  2025 xattr[12;52H.conf[K[13;52Hdrwxr-xr-x 3 root root    4096 Dec 30 13:38 xdg[K[14;52Hroot@9a7d7c5222a5:/# [K[16;52H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[30m[42m
+[0] 0:bash*                                                           "9a7d7c5222a5" 13:42 30-Dec-26(B[m[?12l[?25h[16;52H[2Aroot@9a7d7c5222a5:/# [K[16;52Hroot@9a7d7c5222a5:/# htop[17;52H[?25l[A[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[?12l[?25h[13A[?25l[?1006l[?1000l[?1002l[?1003l[?1006h[?1000h[16;29r[17;52H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[16d[K
+  [36m  0[39m[1m[[90m  0.0%[39m](B[m[36m  4[39m[1m[[90m  0.0%[39m](B[m [36m  8[39m[1m[[90m  0.0%[39m](B[m[36m 12[39m[1m[[90m  0.0%[39m][18;54H(B[m[36m  1[39m[1m[[90m  0.0%[39m](B[m[36m  5[39m[1m[[90m  0.0%[39m](B[m [36m  9[39m[1m[[90m  0.0%[39m](B[m[36m 13[39m[1m[[90m  0.0%[39m][19;54H(B[m[36m  2[39m[1m[[90m  0.0%[39m](B[m[36m  6[39m[1m[[90m  0.0%[39m](B[m [36m 10[39m[1m[[90m  0.0%[39m](B[m[36m 14[39m[1m[[90m  0.0%[39m][20;54H(B[m[36m  3[39m[1m[[90m  0.0%[39m](B[m[36m  7[39m[1m[[90m  0.0%[39m](B[m [36m 11[39m[1m[[90m  0.0%[39m](B[m[36m 15[39m[1m[[90m  0.0%[39m][21;54H(B[m[36mMem[39m[1m[(B[m[32m||||||[35m1[34m[1m0(B[m[33m.2G/30.2G[39m[1m](B[m [36mTasks: [1m14(B[m[36m, [32m[1m0(B[m[36m thr[90m[1m, 0 kt[22;54H(B[m[36mSwp[39m[1m[(B[m[31m||||||3.[33m3[90m[1m4G/8.00G[39m](B[m [36mLoad average: [39m[1m5.64 [36m6.3[23;77H(B[m[36mUptime: [1m15 days, 11:32[25;54H(B[m[32m[42m[[30mMain[32m][39m[49m [34m[44m[[30mI/O[34m][26;52H[30m[42m    PID USER       PRI  NI  VIRT   RES   SHR S [46m C[27;52H      1 root        20   0  7084  3696  3440 S   [28;58H[39m[49m7 root[8C21 [32m  1 [36m20[39m432 [36m12[39m576 [36m 7[39m084 [90m[1mS   [29;52H(B[mF1[30m[46mHelp  [39m[49mF2[30m[46mSetup [39m[49mF3[30m[46mSearch[39m[49mF4[30m[46mFilter[39m[49mF5[30m[46mTree  [39m[49mF6[30m[46mSortB[39m[49mF[1;30r[29;52HF1[30m[46mHelp  [39m[49mF2[30m[46mSetup [39m[49mF3[30m[46mSearch[39m[49mF4[30m[46mFilter[39m[49mF5[30m[46mTree  [39m[49mF6[30m[46mSortB[39m[49m[1X[CF[29;99H[30m[46my(B[m[1;51H[32m│[2;51H│[3;51H│[4;51H│[5;51H│[6;51H│[7;51H│[8;51H│[9;51H│[10;51H│[11;51H│[12;51H│[13;51H│[14;51H│[15;51H├[39m─────────────────────────────────────────────────[16;51H[32m│[17;51H│[18;51H│[19;51H│[20;51H│[21;51H│[22;51H│[23;51H│[24;51H│[25;51H│[26;51H│[27;51H│[28;51H│[29;51H│(B[m[30m[42m
+[0] 0:htop*                                                           "9a7d7c5222a5" 13:42 30-Dec-26(B[m[29;11H[?12l[?25h[?1006l[?1000l[?1002l[?1003l

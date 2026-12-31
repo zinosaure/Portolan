@@ -1,0 +1,7 @@
+# Added by launch.sh (COMPOSE_FILE in .env) when there is a graphics card, which converts videos far quicker.
+services:
+    portolan:
+        devices:
+            - /dev/dri/renderD128:/dev/dri/renderD128
+        group_add:
+            - "${RENDER_GID}"

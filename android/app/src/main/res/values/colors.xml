@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="selected">#332196F3</color>
+    <color name="banner">#40FF9800</color>
+    <color name="secret">#4D7E57C2</color>
+    <color name="icon_start">#4A5BE4</color>
+    <color name="icon_end">#404DC8</color>
+</resources>

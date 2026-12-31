@@ -1,0 +1,107 @@
+"""One phone, two servers: the attic and the cellar."""
+import time
+
+from ui import *
+
+WINE = Path("/tmp/cellar/roots/Wine")
+(ROOTS / "Films" / "attic.txt").write_text("from the attic")
+(WINE / "cellar.txt").write_text("from the cellar")
+adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
+adb("shell", "locksettings", "set-pin", "1234")
+
+
+def switch(name):
+    home()
+    tap("My servers, .*")
+    see("Pair another server")
+    time.sleep(0.7)
+    tap(name)
+    see(f"My servers, {name}, Server online.*")
+
+
+step("the second joins the first")
+pair()
+see("My servers, attic, .*")
+pair(**CELLAR)
+see("My servers, cellar, .*")
+assert len(server("list").splitlines()) == len(server("list", **CELLAR).splitlines()) == 1
+tap("My servers, .*")
+see("10.0.2.2:8096 · 10.0.2.2:8000")
+time.sleep(0.7)
+shot("03-servers")
+back()
+
+step("each shows its own folders")
+tap("Files")
+unlock()
+tap("Wine")
+see("cellar.txt")
+tap("Folder options")
+tap("Hidden files")
+see("This server does not show them.*")
+tap("OK")
+dots("cellar.txt")
+tap("Add to favourites")
+back()
+switch("attic")
+see("cellar: Wine")  # the favourites of both, with their server
+shot("03-home")
+tap("Files")
+see("Films")
+assert not find("Wine"), "the folders of the other server"
+
+step("a favourite leads to its server")
+home()
+tap("cellar.txt")
+see("from the cellar")
+back()
+back()
+home()
+see("My servers, cellar, .*")
+
+step("a download goes where it is told")
+switch("attic")
+view(f"{SITE}/login?to=/file.zip")
+time.sleep(5)
+adb("shell", "input", "tap", "540", "1300")
+see("attic")
+tap("Tap to change server|attic")
+see("Which server.*")
+time.sleep(0.7)
+tap("cellar")
+see("Last folder used.*")
+see("cellar")
+shot("03-sheet")
+tap("Download on the server")
+until("not in the cellar", lambda: (WINE / "film.zip").exists(), 40)
+until("no news of it", lambda: notified("film.zip"), 40)
+assert not list(ROOTS.rglob("film.zip")), "in the attic too"
+
+step("renamed, then forgotten")
+home()
+tap("Settings")
+tap("cellar")
+tap("Rename")
+time.sleep(1)
+adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", *["KEYCODE_DEL"] * 10)
+adb("shell", "input", "text", "wine")
+enter()
+see("wine")
+shot("03-settings")
+tap("wine")
+tap("Forget this server")
+see("wine will be removed.*")
+time.sleep(0.7)
+tap("Forget")
+until("still paired there", lambda: not server("list", **CELLAR).strip())
+see("attic")
+assert not find("wine")
+home()
+see("My servers, attic, .*")
+assert not find("cellar.txt.*"), "a favourite of a server that is gone"
+
+(ROOTS / "Films" / "attic.txt").unlink()
+revoke()
+revoke(**CELLAR)
+adb("shell", "locksettings", "clear", "--old", "1234")
+print("servers: all good")

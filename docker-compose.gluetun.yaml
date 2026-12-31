@@ -1,0 +1,38 @@
+# Added by launch.sh (COMPOSE_FILE in .env) when gluetun.env exists. The browser of the app can then go out through your VPN provider,
+# in the country you pick. See docs/vpn.md.
+services:
+    portolan:
+        environment:
+            - PORTOLAN_GLUETUN=http://gluetun:8000
+            - PORTOLAN_GLUETUN_KEY=${GLUETUN_KEY:?launch.sh makes one}
+        networks:
+            - default
+            - gluetun
+        volumes:
+            - gluetun:/gluetun:ro # its list of countries
+
+    gluetun:
+        image: qmcgaw/gluetun:${GLUETUN_VERSION:-v3.41.4}
+        container_name: portolan-gluetun
+        restart: unless-stopped
+        mem_limit: 512m
+        cap_add:
+            - NET_ADMIN
+        devices:
+            - /dev/net/tun:/dev/net/tun
+        env_file: gluetun.env # your provider
+        environment:
+            - TZ=${TZ:-UTC}
+            - HTTPPROXY=on
+            - HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"${GLUETUN_KEY}"}
+        # A network that only Portolan shares, and no port: nothing else here can use this VPN, nor be reached through it.
+        networks:
+            - gluetun
+        volumes:
+            - gluetun:/gluetun
+
+networks:
+    gluetun:
+
+volumes:
+    gluetun:

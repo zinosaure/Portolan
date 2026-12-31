@@ -1,0 +1,31 @@
+                                                  │drwxr-xr-x 2 root root    4096 Apr 13  2026 tmpfi
+                                                  │les.d
+                                                  │-rw-r--r-- 1 root root    1259 May 19  2025 ucf.c
+                                                  │onf
+                                                  │drwxr-xr-x 3 root root    4096 Dec 30 13:38 ufw
+E325: ATTENTION                                   │drwxr-xr-x 2 root root    4096 Dec 18 00:00 updat
+Found a swap file by the name "/etc/.services.swp"│e-motd.d
+          owned by: root   dated: Wed Dec 30 13:42│lrwxrwxrwx 1 root root      16 Dec 30 13:39 vcons
+         file name: /etc/services                 │ole.conf -> default/keyboard
+          modified: YES                           │drwxr-xr-x 2 root root    4096 Dec 30 13:39 vim
+         user name: root   host name: 9a7d7c5222a5│-rw-r--r-- 1 root root     681 Feb 21  2025 xattr
+        process ID: 9 (STILL RUNNING)             │.conf
+While opening file "/etc/services"                │drwxr-xr-x 3 root root    4096 Dec 30 13:38 xdg
+             dated: Sat Mar 15 22:55:22 2025      │root@9a7d7c5222a5:/# 
+                                                  ├─────────────────────────────────────────────────
+(1) Another program may be editing the same file. │
+    be careful not to end up with two different in│    0[  0.0%]  4[  0.0%]   8[  0.0%] 12[  0.0%]
+    file when making changes.  Quit, or continue w│    1[  0.0%]  5[  0.0%]   9[  0.0%] 13[  0.0%]
+(2) An edit session for this file crashed.        │    2[  0.0%]  6[  0.0%]  10[  0.0%] 14[  0.0%]
+    If this is the case, use ":recover" or "vim -r│    3[  0.0%]  7[  0.0%]  11[  0.0%] 15[  0.0%]
+    to recover the changes (see ":help recovery").│  Mem[||||||10.2G/30.2G] Tasks: 14, 0 thr, 0 kt
+    If you did this already, delete the swap file │  Swp[||||||3.34G/8.00G] Load average: 5.64 6.3
+    to avoid this message.                        │                         Uptime: 15 days, 11:32
+                                                  │
+Swap file "/etc/.services.swp" already exists!    │  [Main] [I/O]
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit│    PID USER       PRI  NI  VIRT   RES   SHR S  C
+Swap file "/etc/.services.swp" already exists!    │      1 root        20   0  7084  3696  3440 S   
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (Q)uit│      7 root        21   1 20432 12576  7084 S   
+, (A)bort:                                        │F1Help  F2Setup F3SearchF4FilterF5Tree  F6SortByF
+[0] 0:htop*                                                           "9a7d7c5222a5" 13:42 30-Dec-26
+cursor 10 28

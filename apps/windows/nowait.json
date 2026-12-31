@@ -1,0 +1,12 @@
+{
+    "file_format_version": "1.1.2",
+    "layer": {
+        "name": "VK_LAYER_PORTOLAN_nowait",
+        "type": "GLOBAL",
+        "library_path": "/usr/local/lib/libportolan-nowait.so",
+        "api_version": "1.4.300",
+        "implementation_version": "1",
+        "description": "Nothing waits for a screen that is not there",
+        "disable_environment": { "PORTOLAN_WAIT": "1" }
+    }
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="a_bg">#11161C</color>
+    <color name="a_surface">#19212A</color>
+    <color name="a_raised">#25303B</color>
+    <color name="a_text">#E8EDF2</color>
+    <color name="a_muted">#A3B0BC</color>
+    <color name="a_accent">#6FC3DF</color>
+    <color name="a_on_accent">#0C1A21</color>
+    <color name="a_line">#242D37</color>
+    <color name="a_tint">#1D3A46</color>
+    <color name="a_warn">#F0A35E</color>
+    <color name="b_bg">#121822</color>
+    <color name="b_surface">#1C2431</color>
+    <color name="b_raised">#2A3444</color>
+    <color name="b_text">#F0F3F8</color>
+    <color name="b_muted">#AAB5C6</color>
+    <color name="b_accent">#8FB0FF</color>
+    <color name="b_on_accent">#0B1B45</color>
+    <color name="b_line">#2A3444</color>
+    <color name="b_tint">#26365C</color>
+    <color name="b_warn">#FFB259</color>
+    <color name="c_bg">#0F1F1C</color>
+    <color name="c_surface">#18302B</color>
+    <color name="c_raised">#234640</color>
+    <color name="c_text">#E4F1EC</color>
+    <color name="c_muted">#A8C4BB</color>
+    <color name="c_accent">#FFB68A</color>
+    <color name="c_on_accent">#33170A</color>
+    <color name="c_line">#2A4A43</color>
+    <color name="c_tint">#234640</color>
+    <color name="c_warn">#FFB68A</color>
+</resources>

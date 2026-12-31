@@ -1,0 +1,17 @@
+{
+  "sound": {
+    "message": "Download the sound"
+  },
+  "video": {
+    "message": "Download the video"
+  },
+  "small": {
+    "message": "Small window"
+  },
+  "full": {
+    "message": "Full screen"
+  },
+  "close": {
+    "message": "Hide these buttons"
+  }
+}

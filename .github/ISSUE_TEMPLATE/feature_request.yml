@@ -1,0 +1,15 @@
+name: Idea
+description: Something Portolan could do.
+labels: [ "enhancement" ]
+body:
+    - type: textarea
+      id: need
+      attributes:
+          label: What would you like to do?
+          description: The need rather than the button. See what is already planned in [the roadmap](https://github.com/zinosaure/Portolan/blob/main/docs/roadmap.md).
+      validations:
+          required: true
+    - type: textarea
+      id: how
+      attributes:
+          label: How do you do it today?

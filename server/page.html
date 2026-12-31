@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="{{.Language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{{if .Code}}<meta http-equiv="refresh" content="{{.Seconds}}">{{end}}
+<title>Portolan</title>
+<link rel="icon" href="/logo.svg">
+<style nonce="{{nonce}}">
+{{template "colours"}}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 5.5rem }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem }
+h1 { font-size: 1.6rem; margin: 0; display: flex; align-items: center; gap: .6rem }
+h2 { font-size: 1.1rem; margin: 0 0 .25rem }
+p { margin: .25rem 0 1rem; color: var(--muted) }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; margin-bottom: 1rem }
+form { display: flex; gap: .6rem; flex-wrap: wrap; margin: .75rem 0 }
+header form, li form { margin: 0 }
+.stacked > * { flex: 1 1 100% }
+input { flex: 1 1 12rem; min-width: 0; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .65rem .85rem }
+button, a.button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: .65rem 1.1rem; background: var(--accent); color: var(--on-accent); cursor: pointer; text-decoration: none; display: inline-block }
+button.quiet, a.quiet, summary { background: none; color: var(--accent); font-weight: 600; padding: .4rem .2rem }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+ul { list-style: none; margin: 0 0 1rem; padding: 0 }
+li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; list-style: none }
+details[open] summary { display: none }
+details button { background: var(--warn); color: var(--surface) }
+code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere }
+.qr { background: #fff; border-radius: 14px; padding: .5rem; width: min(100%, 20rem); margin: 1rem auto }
+.qr svg { display: block; width: 100%; height: auto }
+.code { font: 700 3.2rem/1.2 ui-monospace, monospace; letter-spacing: .06em; color: var(--text); margin: .5rem 0 1rem; user-select: all }
+iframe { display: block; width: 100%; height: 3.4rem; border: 0; margin: .5rem 0 }
+@media (pointer: fine) { .touch { display: none } }
+dl { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin: 0 0 1.25rem; text-align: left }
+dl div { flex: 1 1 14rem; background: var(--bg); border-radius: 12px; padding: .7rem .9rem }
+dt { font-weight: 600 }
+dd { margin: 0; color: var(--muted); font-size: .92rem }
+dd code { color: var(--text) }
+.center form { justify-content: center }
+.error { color: var(--warn); font-weight: 600 }
+.center { text-align: center }
+a.quiet { text-decoration: none }
+footer { position: fixed; inset: auto 0 0; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); text-align: center; font-size: .9rem; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line) }
+footer a { color: inherit }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><img src="/logo.svg" alt="" width="44" height="44">Portolan</h1>
+{{if .SignedIn}}<form method="post" action="/sign-out"><button class="quiet">{{t "Sign out"}}</button></form>{{end}}
+</header>
+{{if not .SignedIn}}
+<section>
+<h2>{{t "Sign in"}}</h2>
+{{if .Error}}<p class="error" role="alert">{{t .Error}}</p>{{end}}
+{{if .HasPassword}}<form class="stacked" method="post" action="/sign-in">
+{{if .To}}<input type="hidden" name="to" value="{{.To}}">
+{{end}}<input type="text" name="user" value="portolan" autocomplete="username" hidden>
+<input type="password" name="password" autocomplete="current-password" required autofocus aria-label="{{t "Password"}}" placeholder="{{t "Password"}}">
+<button>{{t "Sign in"}}</button>
+</form>
+{{if .Chosen}}<p>{{t "It is PORTOLAN_PASSWORD, in the settings of the server."}}</p>
+{{else}}<p>{{t "Forgotten? This command makes a new one:"}} <code>docker exec portolan portolan password</code></p>{{end}}
+{{else}}<p>{{t "This command, on the server, gives the password of this page:"}}</p>
+<p><code>docker exec portolan portolan password</code></p>{{end}}
+</section>
+{{else if .Pairing}}
+<section class="center">
+<h2>{{t "Pairing mode"}}</h2>
+{{if .Code}}<p>{{t "In the app: “Pair this phone”, then type this code and an address of the server."}}</p>
+<p class="code">{{.Code}}</p>
+<iframe src="/active/pairing/left?round={{.Pairing.Round}}" title="{{t "Time left"}}"></iframe>
+<p class="touch"><a class="button" href="{{url .Link}}">{{t "Open in the app of this phone"}}</a></p>
+<dl>
+{{if .Local}}<div><dt>{{t "Local address"}}</dt><dd><code>{{.Local}}</code></dd><dd>{{t "At home, or through your VPN."}}</dd></div>{{end}}
+{{if .Public}}<div><dt>{{t "Public address"}}</dt><dd><code>{{.Public}}</code></dd><dd>{{t "From anywhere."}}</dd></div>{{end}}
+</dl>
+{{if not (or .Local .Public)}}<p class="error">{{t "PORTOLAN_LOCAL and PORTOLAN_PUBLIC are empty: type the address you use for this server, with its port, 8096."}}</p>{{end}}
+<p>{{t "Or scan this in the app, which fills everything in:"}}</p>
+<div class="qr" role="img" aria-label="{{t "QR code"}}">{{.QR}}</div>
+<form method="post" action="/active/pairing/cancel"><button class="quiet">{{t "Cancel the code"}}</button></form>
+{{else if .Pairing.Paired}}<p>{{t "This phone is now paired:"}} <strong>{{.Pairing.Paired}}</strong></p>
+<p><a class="button" href="/">{{t "Done"}}</a></p>
+{{else}}<p>{{t "This code no longer works: its time is up, or it was typed wrong too many times."}}</p>
+<p><a class="button" href="/active/pairing">{{t "New code"}}</a></p>
+<p><a class="quiet" href="/">{{t "Back"}}</a></p>{{end}}
+</section>
+{{else if .Link}}
+<section class="center">
+{{if .Install}}<h2>{{t "Install the app"}}</h2>
+<p>{{t "Scan this code with the phone's camera, then open the downloaded file."}}</p>
+{{else}}<h2>{{t "One-time codes"}}</h2>
+<p>{{t "Scan this code with an authenticator app. It is shown only once, and replaces the one before."}}</p>{{end}}
+<div class="qr" role="img" aria-label="{{t "QR code"}}">{{.QR}}</div>
+{{if .Install}}<p><a class="quiet" href="{{.Link}}">{{t "Download it here"}}</a></p>
+{{else}}<details><summary>{{t "Show the link instead"}}</summary><p><code>{{.Link}}</code></p></details>{{end}}
+<p><a class="button" href="/">{{t "Back"}}</a></p>
+</section>
+{{else}}
+{{if .App.SHA256}}<section>
+<h2>{{t "Install the app"}}</h2>
+<p>{{t "On an Android phone, version 11 or later."}}</p>
+<a class="button" href="/install">{{t "Show the code to scan"}}</a>
+</section>{{end}}
+<section>
+<h2>{{t "Phones"}}</h2>
+{{if .Devices}}<ul>
+{{range .Devices}}<li><div>{{.Name}}</div>
+<details><summary>{{t "Remove"}}</summary><form method="post" action="/remove"><input type="hidden" name="id" value="{{.ID}}"><button>{{t "Remove this phone"}}</button></form></details></li>
+{{end}}</ul>{{else}}<p>{{t "No phone yet. A paired phone can read and change every folder you gave this server."}}</p>{{end}}
+<a class="button" href="/active/pairing">{{t "Pair a phone"}}</a>
+</section>
+<section>
+<h2>{{t "One-time codes"}}</h2>
+<p>{{if .CodesReady}}{{t "They are set up. Folders you protect in the app ask for one."}}{{else}}{{t "Needed to open the folders you protect in the app. Any authenticator app will do."}}{{end}}</p>
+{{if .CodesReady}}<details><summary>{{t "Replace"}}</summary><form method="post" action="/code"><button>{{t "Replace: the codes of now stop working"}}</button></form></details>
+{{else}}<form method="post" action="/code"><button>{{t "Set up"}}</button></form>{{end}}
+</section>
+{{end}}
+</main>
+<footer>Portolan{{if .Version}} ({{.Version}}){{end}} · <a href="https://github.com/zinosaure/Portolan" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://buymeacoffee.com/zinosaure" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></footer>
+</body>
+</html>

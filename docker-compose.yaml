@@ -1,0 +1,63 @@
+# Portolan. ./launch.sh writes the settings (.env) and your folders (docker-compose.override.yaml), then starts it.
+# By hand: copy .env.example to .env, add your folders below, then docker compose up -d.
+name: portolan
+
+services:
+    portolan:
+        image: ghcr.io/zinosaure/portolan:${PORTOLAN_VERSION:-latest}
+        build:
+            context: ./server
+            args:
+                VERSION: ${PORTOLAN_VERSION:-dev}
+        container_name: portolan
+        restart: unless-stopped
+        mem_limit: 2g
+        pids_limit: 512
+        # The owner of your folders: what Portolan may read and write is what this account may.
+        user: "${PUID:-1000}:${PGID:-1000}"
+        read_only: true
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges
+        ports:
+            # For the phones. The only port to put behind a proxy, or to forward.
+            - "${PORTOLAN_ADDRESS:-0.0.0.0}:8096:8096"
+            # The pairing page: never on the internet.
+            - "${PORTOLAN_PAGE_ADDRESS:-127.0.0.1}:8097:8097"
+        environment:
+            - TZ=${TZ:-UTC}
+            # What the phones call this server: they can have several.
+            - PORTOLAN_NAME=${PORTOLAN_NAME:-}
+            # Where the phones find it: at home and through a VPN, and from anywhere. One is enough.
+            - PORTOLAN_LOCAL=${PORTOLAN_LOCAL:-}
+            - PORTOLAN_PUBLIC=${PORTOLAN_PUBLIC:-}
+            # The password of the pairing page. Without it, one is made: docker exec portolan portolan password
+            - PORTOLAN_PASSWORD=${PORTOLAN_PASSWORD:-}
+            # Where the terminal of the app goes, by SSH. Nothing: PORTOLAN_LOCAL, port 22. "off" to have none.
+            - PORTOLAN_SSH=${PORTOLAN_SSH:-}
+            # A Gluetun that you have already, for the browser of the app: http://its-address:8000, the key of its control server, and its
+            # HTTP proxy (its-address:8888 unless told). For one of its own, see docs/vpn.md.
+            # Several: Films=http://one:8000,Travels=http://two:8000, and their keys and proxies in the same order.
+            - PORTOLAN_GLUETUN=${PORTOLAN_GLUETUN:-}
+            - PORTOLAN_GLUETUN_KEY=${PORTOLAN_GLUETUN_KEY:-}
+            - PORTOLAN_GLUETUN_PROXY=${PORTOLAN_GLUETUN_PROXY:-}
+            # Where downloads go unless another folder is chosen.
+            - PORTOLAN_DEFAULT_ROOT=${PORTOLAN_DEFAULT_ROOT:-Downloads}
+            # Optional: the real paths of your folders, to show and copy them in the app. Name=/path,Other=/path
+            - PORTOLAN_HOST_PATHS=${PORTOLAN_HOST_PATHS:-}
+            # How long what is deleted waits in the trash.
+            - PORTOLAN_TRASH_DAYS=${PORTOLAN_TRASH_DAYS:-30}
+            # "on" to download from the pages of video platforms, with yt-dlp. See DISCLAIMER.md.
+            - PORTOLAN_SITES=${PORTOLAN_SITES:-off}
+            # "on" for the phones to see the hidden files too, when they ask for them. See docs/folders.md.
+            - PORTOLAN_HIDDEN=${PORTOLAN_HIDDEN:-off}
+        volumes:
+            # The keys of the phones, the queue, the journal: keep it, and keep it to yourself. The dot matters: if you share
+            # the folder Portolan is in, what is hidden stays out of the phones' reach.
+            - ${PORTOLAN_DATA:-./.data}:/state
+            # Optional: a folder for the trash, besides the one hidden in each of yours. See docs/folders.md.
+            # - /path/to/trash:/trash
+            # Your folders, one line each, here or in docker-compose.override.yaml:
+            # - /path/to/films:/browsable/Films          the phones may change it
+            # - /path/to/photos:/readonly/Photos:ro      they may only look at it

@@ -1,0 +1,31 @@
+pop3            110/tcp         pop-3           # POP version 3
+sunrpc          111/tcp         portmapper      # RPC 4.0 portmapper
+sunrpc          111/udp         portmapper
+auth            113/tcp         authentication tap ident
+nntp            119/tcp         readnews untp   # USENET News Transfer Protocol
+ntp             123/udp                         # Network Time Protocol
+netbios-ns      137/udp                         # NETBIOS Name Service
+héllo ünïcode 漢字
+epmap           135/tcp         loc-srv         # DCE endpoint resolution
+netbios-dgm     138/udp                         # NETBIOS Datagram Service
+netbios-ssn     139/tcp                         # NETBIOS session service
+imap2           143/tcp         imap            # Interim Mail Access P 2 and 4
+snmp            161/tcp                         # Simple Net Mgmt Protocol
+snmp            161/udp
+/etc/services [+]                                                                                   
+ 40 kerberos        88/tcp          kerberos5 krb5| 40 kerberos        88/tcp          kerberos5 krb
+     kerberos-sec     # Kerberos v5               |    5 kerberos-sec     # Kerberos v5
+ 41 kerberos        88/udp          kerberos5 krb5| 41 kerberos        88/udp          kerberos5 krb
+     kerberos-sec     # Kerberos v5               |    5 kerberos-sec     # Kerberos v5
+ 42 iso-tsap        102/tcp         tsap          | 42 iso-tsap        102/tcp         tsap
+      # part of ISODE                             |       # part of ISODE
+ 43 acr-nema        104/tcp         dicom         | 43 acr-nema        104/tcp         dicom
+      # Digital Imag. & Comm. 300                 |       # Digital Imag. & Comm. 300
+ 44 pop3            110/tcp         pop-3         | 44 pop3            110/tcp         pop-3
+      # POP version 3                             |       # POP version 3
+ 45 sunrpc          111/tcp         portmapper    | 45 sunrpc          111/tcp         portmapper
+      # RPC 4.0 portmapper                        |       # RPC 4.0 portmapper
+ 46 sunrpc          111/udp         portmapper    | 46 sunrpc          111/udp         portmapper
+/etc/services [+]                                  /etc/services [+]                                
+:vsplit
+cursor 4 27

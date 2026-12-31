@@ -1,0 +1,135 @@
+[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;30r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[30;1H"/etc/services" 365L, 12990B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H# Network services, Internet style
+#[2;2H[K[3;1H# Updated from https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numberr[4;1Hs.xhtml .
+#
+# New ports will be added on request if they have been officially assigned
+# by IANA and used in the real-world or are needed by a debian package.
+# If you need a huge list of used numbers please install the nmap package.
+
+tcpmux[10C1/tcp[27C# TCP port service multiplexer
+echo[12C7/tcp
+echo[12C7/udp
+discard[9C9/tcp[11Csink null
+discard[9C9/udp[11Csink null
+systat[10C11/tcp[10Cusers
+daytime[9C13/tcp
+daytime[9C13/udp
+netstat[9C15/tcp
+qotd[12C17/tcp[10Cquote
+chargen[9C19/tcp[10Cttytst source
+chargen[9C19/udp[10Cttytst source
+ftp-data[8C20/tcp
+ftp[13C21/tcp
+fsp[13C21/udp[10Cfspd
+ssh[13C22/tcp[26C# SSH Remote Login Protocol
+telnet[10C23/tcp
+smtp[12C25/tcp[10Cmail
+time[12C37/tcp[10Ctimserver
+time[12C37/udp[10Ctimserver[1;1H[?25h[?4m[?25l[27m[23m[29m[m[H[2J[1;1Htime[12C37/tcp[10Ctimserver
+time[12C37/udp[10Ctimserver
+whois[11C43/tcp[10Cnicname
+tacacs[10C49/tcp[26C# Login Host Protocol (TACACS)
+tacacs[10C49/udp
+domain[10C53/tcp[26C# Domain Name Server
+domain[10C53/udp
+bootps[10C67/udp
+bootpc[10C68/udp
+tftp[12C69/udp
+gopher[10C70/tcp[26C# Internet Gopher
+finger[10C79/tcp
+http[12C80/tcp[10Cwww[13C# WorldWideWeb HTTP
+kerberos[8C88/tcp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+kerberos[8C88/udp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+iso-tsap[8C102/tcp[9Ctsap[12C# part of ISODE
+acr-nema[8C104/tcp[9Cdicom[11C# Digital Imag. & Comm. 300
+pop3[12C110/tcp[9Cpop-3[11C# POP version 3
+sunrpc[10C111/tcp[9Cportmapper      # RPC 4.0 portmapper
+sunrpc[10C111/udp[9Cportmapper
+auth[12C113/tcp[9Cauthentication tap ident
+nntp[12C119/tcp[9Creadnews untp   # USENET News Transfer Protocol
+ntp[13C123/udp[25C# Network Time Protocol
+epmap[11C135/tcp[9Cloc-srv[9C# DCE endpoint resolution
+netbios-ns      137/udp[25C# NETBIOS Name Service
+netbios-dgm     138/udp[25C# NETBIOS Datagram Service
+netbios-ssn     139/tcp[25C# NETBIOS session service
+imap2[11C143/tcp[9Cimap[12C# Interim Mail Access P 2 and 4
+snmp[12C161/tcp[25C# Simple Net Mgmt Protocol[1;1H[?25h[?25l[27m[23m[29m[m[H[2J[1;1Himap2[11C143/tcp[9Cimap[12C# Interim Mail Access P 2 and 4
+snmp[12C161/tcp[25C# Simple Net Mgmt Protocol
+snmp[12C161/udp
+snmp-trap[7C162/tcp[9Csnmptrap[8C# Traps for SNMP
+snmp-trap[7C162/udp[9Csnmptrap
+cmip-man[8C163/tcp[25C# ISO mgmt over IP (CMOT)
+cmip-man[8C163/udp
+cmip-agent      164/tcp
+cmip-agent      164/udp
+mailq[11C174/tcp[17C# Mailer transport queue for Zmailer
+xdmcp[11C177/udp[17C# X Display Manager Control Protocol
+bgp[13C179/tcp[25C# Border Gateway Protocol
+smux[12C199/tcp[25C# SNMP Unix Multiplexer
+qmtp[12C209/tcp[25C# Quick Mail Transfer Protocol
+z3950[11C210/tcp[9Cwais[12C# NISO Z39.50 database
+ipx[13C213/udp[25C# IPX [RFC1234]
+ptp-event[7C319/udp
+ptp-general     320/udp
+pawserv[9C345/tcp[25C# Perf Analysis Workbench
+zserv[11C346/tcp[25C# Zebra server
+rpc2portmap     369/tcp
+rpc2portmap     369/udp[25C# Coda portmapper
+codaauth2[7C370/tcp
+codaauth2[7C370/udp[25C# Coda authentication server
+clearcase[7C371/udp[9CClearcase
+ldap[12C389/tcp[17C# Lightweight Directory Access Protocol
+ldap[12C389/udp
+svrloc[10C427/tcp[25C# Server Location
+svrloc[10C427/udp[1;1H[?25h[?25l[1;29r[1;1H[4L[1;30r[1;1Hepmap[11C135/tcp[9Cloc-srv[9C# DCE endpoint resolution
+netbios-ns      137/udp[25C# NETBIOS Name Service
+netbios-dgm     138/udp[25C# NETBIOS Datagram Service
+netbios-ssn     139/tcp[25C# NETBIOS session service[1;1H[?25h[?25l[1;29r[1;1H[14L[1;30r[1;1Htftp[12C69/udp
+gopher[10C70/tcp[26C# Internet Gopher
+finger[10C79/tcp
+http[12C80/tcp[10Cwww[13C# WorldWideWeb HTTP
+kerberos[8C88/tcp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+kerberos[8C88/udp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+iso-tsap[8C102/tcp[9Ctsap[12C# part of ISODE
+acr-nema[8C104/tcp[9Cdicom[11C# Digital Imag. & Comm. 300
+pop3[12C110/tcp[9Cpop-3[11C# POP version 3
+sunrpc[10C111/tcp[9Cportmapper      # RPC 4.0 portmapper
+sunrpc[10C111/udp[9Cportmapper
+auth[12C113/tcp[9Cauthentication tap ident
+nntp[12C119/tcp[9Creadnews untp   # USENET News Transfer Protocol
+ntp[13C123/udp[25C# Network Time Protocol
+[?25h[?25l[15;29r[29;1H
+[1;30r[29;1Hbgp[13C179/tcp[25C# Border Gateway Protocol[15;1H[?25h[?25l[16;29r[16;1H[L[1;30r[16;1Hepmap[11C135/tcp[9Cloc-srv[9C# DCE endpoint resolution[?25h[?25l[30;1H[1m-- INSERT --[16;29r[m[16;1H[L[1;30r[16;1H[?25h[?25lhé[16;3Hllo ü[16;8Hnïcode 漢字[?25h[30;1H[K[16;17H[?25l[?25h[?25l[30;1H:split[1;1Hpop3[12C110/tcp[9Cpop-3[11C# POP version 3
+sunrpc[10C111/tcp[9Cportmapper[8CRPC 4.0 portmapper
+sunrpc[10C111/udp[9Cportmapper
+auth[12C113/tcp[9Cauthentication tap ident[4;57H[K[5;1Hnntp    [8C119/tcp[9Creadnews untp   # USENET News Transfer Protocol
+ntp     [8C123/udp[9C                # Network Time Protocol[6;72H[K[7;1Hnetbios-ns[7C37/ud[10C    [14CNETBIOS Name Service
+hé[8;3Hllo ü[8;8Hnïcode 漢字[8;19H[K[9;1Hepmap[12C35[13Cloc-srv[11CDCE endpoint resolution
+netbios-dgm     138/ud[10C          [8CNETBIOS Datagram Service
+netbios-ssn     139/tc[10C                # NETBIOS session service
+imap2[12C4[14Cimap            # Interim Mail Access P 2 and 4
+snm[14C61[13C                # Simple Net Mgmt Protocol[13;75H[K[14;1Hsnmp[13C61[14;49H[K[15;1H[1m[7m/etc/services [+]                                                                                   [m[16;1Hsunrpc          111/tcp[9Cportmapper      # RPC 4.0 portmapper
+sunrpc[11C11/ud[10Cportmapper[17;49H[K[18;1Hauth            113/tc[10Cauthentication tap ident[18;57H[K[19;2Hntp            11[14Creadnews untp   # USENET News Transfer Protocol
+ntp  [12C23/ud[10C    [14CNetwork Time Protocol[20;73H[K[21;1Hnetbios-ns[7C37/ud[28CNETBIOS Name Service[21;71H[K[22;1Hhé[22;3Hllo ü[22;8Hnïcode 漢字[22;19H[K[23;1Hepmap    [8C35[13Cloc-srv [10CDCE endpoint resolution
+netbios-dgm     138[13C        [8C# NETBIOS Datagram Service
+netbios-ssn     139[31CNETBIOS session service
+imap2   [9C43/tc[10Cimap[12C# Interim Mail Access P 2 and 4
+snmp      [8C1[29C# Simple Net Mgmt Protocol
+snmp      [8C1
+[7m/etc/services [+]                                                                                   [8;17H[?25h[15;1H/etc/services [+][m[1m[7m [m[7m                                                                                   [m[29;1H[1m[7m/etc/services [+]                                                                                   [22;17H[?25l[m[30;1H[K[30;1H:set nu[16;1H[38;5;130m 45 [msunrpc          111/tcp         portmapper      # RPC 4.0 portmapper
+[38;5;130m 46 [msunrpc          111/udp         portmapper
+[38;5;130m 47 [mauth[8C    113/tcp         authentication tap ident
+[38;5;130m 48 [mnntp[8C    119/tcp         readnews untp   # USENET News Transfer Protocol
+[38;5;130m 49 [mntp[9C    123/udp[21C    # Network Time Protocol
+[38;5;130m 50 [mnetbios-ns      137/udp[21C    # NETBIOS Name Service
+[38;5;130m 51 [mhé[22;7Hllo ü[22;12Hnïcode 漢字
+[38;5;130m 52 [mepmap[7C    135/tcp         loc-srv         # DCE endpoint resolution
+[38;5;130m 53 [mnetbios-dgm     138/udp[21C    # NETBIOS Datagram Service
+[38;5;130m 54 [mnetbios-ssn     139/tcp[21C    # NETBIOS session service
+[38;5;130m 55 [mimap2[7C    143/tcp         imap[8C    # Interim Mail Access P 2 and 4
+[38;5;130m 56 [msnmp[8C    161/tcp[21C    # Simple Net Mgmt Protocol
+[38;5;130m 57 [msnmp[8C    161/udp[22;21H[?25h[?25l[30;1H[K[30;1H/tcp[23;25H[?25h[?25l[16;28r[16;1H[6L[1;30r[16;1H[38;5;130m 39 [mhttp[12C80/tcp[10Cwww[13C# WorldWideWeb HTTP
+[38;5;130m 40 [mkerberos[8C88/tcp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+[38;5;130m 41 [mkerberos[8C88/udp[10Ckerberos5 krb5 kerberos-sec     # Kerberos v5
+[38;5;130m 42 [miso-tsap[8C102/tcp[9Ctsap[12C# part of ISODE
+[38;5;130m 43 [macr-nema[8C104/tcp[9Cdicom[11C# Digital Imag. & Comm. 300
+[38;5;130m 44 [mpop3[12C110/tcp[9Cpop-3[11C# POP version 3[30;1H[K[23;5H[?25h[?25l[30;1H:vsplit[16;2H[38;5;130m40[m[1Ckerberos[9C8[14Ckerberos5 krb5[7m|[m[17;2H[38;5;130m  [m[1C kerberos-sec     # Kerberos v5               [7m|[18;51H|[m[19;2H[38;5;130m  [m[1C kerberos-sec     # Kerberos v5     [10C[7m|[m[20;3H[38;5;130m2[m[1Ciso-tsap[10C2[13Ctsap [9C[7m|[m[21;2H[38;5;130m  [m[1C  # part of ISODE      [9C     [9C[7m|[m[22;3H[38;5;130m3[m[1Cacr-nema[9C04[13Cdicom         [7m|[m[23;2H[38;5;130m  [m[1C  # Digital Imag. & Comm. 300                 [7m|[m[24;3H[38;5;130m4[m[1Cpop3[14C0[13Cpop-3         [7m|[m[25;2H[38;5;130m  [m[1C  # POP version 3      [9C              [7m|[m[26;3H[38;5;130m5[m[1Csunrpc[11C11/tc[10Cportmapper    [7m|[m[27;2H[38;5;130m  [m[1C  # RPC 4.0 portmapper [23C[7m|[m[28;2H[38;5;130m46[m[1Csunrpc          111/udp[9Cportmapper    [7m|[m[16;52H[38;5;130m 40 [mkerberos        88/tcp[10Ckerberos5 krb[17;52H[38;5;130m    [m5 kerberos-sec     # Kerberos v5[18;52H[38;5;130m 41 [mkerberos        88/udp          kerberos5 krb[19;52H[38;5;130m    [m5 kerberos-sec     # Kerberos v5[20;52H[38;5;130m 42 [miso-tsap        102/tcp [8Ctsap[21;52H[38;5;130m    [m   # part of ISODE[22;52H[38;5;130m 43 [macr-nema        104/tcp[9Cdicom[23;52H[38;5;130m    [m   # Digital Imag. & Comm. 300[24;52H[38;5;130m 44 [mpop3 [11C110/tcp[9Cpop-3[25;52H[38;5;130m    [m   # POP version 3[25;74H[K[26;52H[38;5;130m 45 [msunrpc          111/tcp[9Cportmapper[27;52H[38;5;130m    [m   # RPC 4.0 portmapper[28;52H[38;5;130m 46 [msunrpc[10C111/udp[9Cportmapper[29;52H[7m/etc/services [+]                                [28;5H[?25h

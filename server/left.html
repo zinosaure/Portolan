@@ -1,0 +1,24 @@
+{{define "colours"}}:root { --bg: #eef5f2; --surface: #fff; --text: #0f1f1c; --muted: #456159; --accent: #1d5a4e; --on-accent: #fff; --line: #cfe0da; --warn: #a3480f }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1614; --surface: #16221f; --text: #e6f1ed; --muted: #9bb5ac; --accent: #8fd6c2; --on-accent: #06231c; --line: #26362f; --warn: #f0a56b } }{{end}}<!DOCTYPE html>
+<html lang="{{.Language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{{if .Pairing.Code}}<meta http-equiv="refresh" content="3">{{end}}
+<title>Portolan</title>
+<style nonce="{{nonce}}">
+{{template "colours"}}
+body { margin: 0; background: var(--surface); color: var(--muted); font: 16px/1.5 system-ui, sans-serif; text-align: center }
+p { margin: 0 }
+strong { color: var(--text) }
+a { color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body>
+{{if .Pairing.Paired}}<p>{{t "This phone is now paired:"}} <strong>{{.Pairing.Paired}}</strong></p>
+<p><a href="/" target="_top">{{t "Done"}}</a></p>
+{{else if .Pairing.Code}}<p>{{t "Good once. Time left:"}} {{.Left}}</p>
+{{else}}<p><a href="/active/pairing" target="_top">{{t "New code"}}</a></p>{{end}}
+</body>
+</html>
