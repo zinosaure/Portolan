@@ -4,7 +4,7 @@ name: portolan
 
 services:
     portolan:
-        image: ghcr.io/zinosaure/portolan:${PORTOLAN_VERSION:-latest}
+        image: ${PORTOLAN_IMAGE:-zinosaure/portolan}:${PORTOLAN_VERSION:-latest}
         build:
             context: ./server
             args:

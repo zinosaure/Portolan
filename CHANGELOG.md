@@ -5,6 +5,10 @@ All notable changes to Portolan are written here, for those who use it. The form
 
 ## [Unreleased]
 
+### Changed
+
+- The image of the server comes from Docker Hub. It is still on GitHub too: `PORTOLAN_IMAGE` in `.env`.
+
 ## [0.1.14] - 2026-12-31
 
 First version.

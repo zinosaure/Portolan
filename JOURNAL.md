@@ -246,3 +246,5 @@ begins with it, and what came before stays with them.
 
 Checked: all the suites of the emulator, the tests of the server, applications opened through the public address behind a proxy, and the version before this one on the phone of the owner.
 Not checked: a real Nextcloud or Synology, a graphics card other than an AMD one, and a second look at the security by a person.
+
+The image went to Docker Hub as well, the same one to the byte, and that is where `docker-compose.yaml` takes it from: a new package is private on GitHub until someone changes that by hand on its page.

@@ -6,7 +6,7 @@
 #
 # PORTOLAN_KEY: a folder outside the repository, with release.jks and password (the key of the APK, made here if there is
 # none) and private-words.txt, what must never be published (tools/leaks.sh).
-# publish needs GITHUB_USERNAME and GITHUB_TOKEN, allowed to write packages and releases.
+# publish needs GITHUB_USERNAME and GITHUB_TOKEN, allowed to write packages and releases, then DOCKERHUB_USERNAME and DOCKERHUB_TOKEN: the same image is in both.
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${PORTOLAN_KEY:?the folder of the release key}"
@@ -18,7 +18,8 @@ if [ "${1:-}" = dev ]; then
     dev=-dev
 fi
 repository=zinosaure/Portolan
-image=ghcr.io/zinosaure/portolan
+image=zinosaure/portolan # on Docker Hub, as docker-compose.yaml has it
+twin=ghcr.io/$image
 apk=android/app/build/outputs/apk/arm64/release/app-arm64-release.apk
 
 [ -z "$(git status --porcelain)" ] || { echo "commit first: a release is made of what is in git" >&2; exit 1; }
@@ -57,7 +58,7 @@ if [ "${1:-}" != publish ]; then
     exit 0
 fi
 
-: "${GITHUB_USERNAME:?}" "${GITHUB_TOKEN:?}"
+: "${GITHUB_USERNAME:?}" "${GITHUB_TOKEN:?}" "${DOCKERHUB_USERNAME:?}" "${DOCKERHUB_TOKEN:?}"
 docker image inspect "$image:$version" >/dev/null
 [ "$(jq -r .dev server/app/update.json)" = false ] || { echo "the last one built is for development: ./release.sh first" >&2; exit 1; }
 [ "$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -r .sha256 server/app/update.json)" ] || { echo "the APK is not the one of the image" >&2; exit 1; }
@@ -69,8 +70,13 @@ private=$(mktemp -d)
 trap 'rm -rf "$private"' EXIT
 printf 'header = "Authorization: Bearer %s"\n' "$GITHUB_TOKEN" >"$private/curl"
 printf '%s' "$GITHUB_TOKEN" | DOCKER_CONFIG=$private docker login ghcr.io -u "$GITHUB_USERNAME" --password-stdin >/dev/null
-DOCKER_CONFIG=$private docker push -q "$image:$version"
-DOCKER_CONFIG=$private docker push -q "$image:latest"
+printf '%s' "$DOCKERHUB_TOKEN" | DOCKER_CONFIG=$private docker login -u "$DOCKERHUB_USERNAME" --password-stdin >/dev/null
+
+for tag in "$version" latest; do
+    docker tag "$image:$tag" "$twin:$tag"
+    DOCKER_CONFIG=$private docker push -q "$image:$tag"
+    DOCKER_CONFIG=$private docker push -q "$twin:$tag"
+done
 
 git tag -a "v$version" -m "Portolan $version"
 git push origin main "v$version"

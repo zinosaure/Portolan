@@ -11,7 +11,7 @@ description: Publish a version of Portolan, its Docker image and its APK. Use on
 3. `./release.sh` builds the signed APK, puts it in the image, runs the server's tests and checks that nothing
    private is in the repository. It publishes nothing.
 4. Install that APK on a real phone, over the previous version, and pair it with that image.
-5. With the owner's agreement: `./release.sh publish` pushes the image, the tag and the GitHub release.
+5. With the owner's agreement: `./release.sh publish` pushes the image to GitHub and to Docker Hub, the tag, and the GitHub release.
 
 ## Traps
 
